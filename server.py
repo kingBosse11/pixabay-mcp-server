@@ -5,7 +5,7 @@ import urllib.request
 import urllib.parse
 
 from mcp.server.fastmcp import FastMCP
-
+from mcp.server.transport_security import TransportSecuritySettings
 mcp = FastMCP(
     "Pixabay Video Search",
     stateless_http=True
@@ -58,4 +58,14 @@ def search_pixabay_videos(query: str, per_page: int = 5) -> str:
         return f"Pixabay search error: {str(error)}"
 
 
-app = mcp.streamable_http_app()
+app = mcp.streamable_http_app(
+    transport_security=TransportSecuritySettings(
+        allowed_hosts=[
+            "pixabay-mcp-server-bd5p.onrender.com",
+            "pixabay-mcp-server-bd5p.onrender.com:*"
+        ],
+        allowed_origins=[
+            "https://pixabay-mcp-server-bd5p.onrender.com"
+        ]
+    )
+)
