@@ -5,6 +5,7 @@ import urllib.request
 import urllib.parse
 
 from mcp.server.fastmcp import FastMCP
+
 from mcp.server.transport_security import TransportSecuritySettings
 mcp = FastMCP(
     "Pixabay Video Search",
